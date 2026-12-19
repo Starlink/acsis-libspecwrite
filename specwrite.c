@@ -63,9 +63,12 @@
 #endif
 
 /* Need to suppress warnings about bad pragmas temporarily since
-   "-Wstringop-truncation" was not recognised by earlier versions of gcc */
+   "-Wstringop-truncation" was not recognised by earlier versions of gcc.
+   clang has neither warning, and rejects unknown warning names. */
+#if defined(__GNUC__) && !defined(__clang__)
 #pragma GCC diagnostic ignored "-Wpragmas"
 #pragma GCC diagnostic ignored "-Wstringop-truncation"
+#endif
 
 /* Debug prints
    0 - disabled
